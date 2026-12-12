@@ -17,3 +17,6 @@
 - **Theme mapped onto Material's `TextTheme` and `ColorScheme`:** built-in widgets pick up my tokens without per-widget styling; semantic colours also exposed via a `ThemeExtension`.
 - **Deleted the default counter test:** it tested the template's `MyApp` and would break CI.
 - **Theme follows the system for now;** in-app override and persistence come next with Riverpod.
+- **CI added early:** GitHub Actions runs format check, analyze and tests on every push, so every commit from here on is checked.
+- **First tests cover theme persistence:** default to system, save and reload, and fall back on an unknown saved value, using the in-memory store, so no plugin or device is needed.
+- **Dead end, first CI run:** analyze caught the leftover counter test, unused `dart:ui` imports and an unnecessary library name. Removed them all.

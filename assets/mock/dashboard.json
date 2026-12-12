@@ -1,0 +1,24 @@
+{
+  "customer": {
+    "id": "cus_001",
+    "firstName": "Rudo",
+    "lastName": "Moyo"
+  },
+  "balance": {
+    "amountMinor": 124050,
+    "currency": "USD"
+  },
+  "card": {
+    "id": "card_001",
+    "brand": "visa",
+    "last4": "4417",
+    "expiryMonth": 8,
+    "expiryYear": 2029,
+    "holderName": "RUDO MOYO",
+    "walletStatus": "not_added",
+    "eligibleForWallet": true
+  },
+  "identity": {
+    "status": "not_started"
+  }
+}
