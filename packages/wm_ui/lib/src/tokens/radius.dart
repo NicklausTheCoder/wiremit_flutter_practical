@@ -3,5 +3,5 @@ class WmRadius {
 
   static const double input = 8;
   static const double card = 12;
-    static const double pill = 999;
+  static const double pill = 999;
 }

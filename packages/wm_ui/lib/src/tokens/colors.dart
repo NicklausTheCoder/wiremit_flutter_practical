@@ -1,6 +1,4 @@
-import 'dart:ui' show lerpDouble;
 import 'package:flutter/material.dart';
-
 
 @immutable
 class WmColors extends ThemeExtension<WmColors> {
@@ -17,7 +15,7 @@ class WmColors extends ThemeExtension<WmColors> {
     required this.warning,
     required this.error,
   });
-final Color primary;
+  final Color primary;
   final Color primaryPressed;
   final Color onPrimary;
   final Color background;
@@ -29,7 +27,7 @@ final Color primary;
   final Color warning;
   final Color error;
 
-    static const light = WmColors(
+  static const light = WmColors(
     primary: Color(0xFF1F3B73),
     primaryPressed: Color(0xFF152A55),
     onPrimary: Color(0xFFFFFFFF),
@@ -55,7 +53,7 @@ final Color primary;
     warning: Color(0xFFFBBF24),
     error: Color(0xFFF87171),
   );
-    @override
+  @override
   WmColors copyWith({
     Color? primary,
     Color? primaryPressed,
@@ -83,7 +81,8 @@ final Color primary;
       error: error ?? this.error,
     );
   }
-    @override
+
+  @override
   WmColors lerp(ThemeExtension<WmColors>? other, double t) {
     if (other is! WmColors) return this;
     return WmColors(

@@ -1,4 +1,3 @@
-import 'dart:ui' show FontFeature;
 import 'package:flutter/painting.dart';
 
 class WmType {
@@ -7,7 +6,7 @@ class WmType {
   static const String _family = 'Poppins';
   static const String _package = 'wm_ui';
 
-    static const TextStyle display = TextStyle(
+  static const TextStyle display = TextStyle(
     fontFamily: _family,
     package: _package,
     fontSize: 32,
@@ -16,15 +15,13 @@ class WmType {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
-
- static const TextStyle title = TextStyle(
+  static const TextStyle title = TextStyle(
     fontFamily: _family,
     package: _package,
     fontSize: 22,
     height: 28 / 22,
     fontWeight: FontWeight.w600,
   );
-
 
   static const TextStyle heading = TextStyle(
     fontFamily: _family,
@@ -34,7 +31,7 @@ class WmType {
     fontWeight: FontWeight.w500,
   );
 
-    static const TextStyle body = TextStyle(
+  static const TextStyle body = TextStyle(
     fontFamily: _family,
     package: _package,
     fontSize: 15,
@@ -42,15 +39,15 @@ class WmType {
     fontWeight: FontWeight.w400,
   );
 
-    static const TextStyle caption = TextStyle(
+  static const TextStyle caption = TextStyle(
     fontFamily: _family,
     package: _package,
     fontSize: 13,
     height: 18 / 13,
     fontWeight: FontWeight.w400,
   );
-  
- static const TextStyle button = TextStyle(
+
+  static const TextStyle button = TextStyle(
     fontFamily: _family,
     package: _package,
     fontSize: 15,
