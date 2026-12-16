@@ -8,10 +8,9 @@ List<Activity> generateActivity({
   DateTime? anchor,
 }) {
   final rng = Random(seed);
-  var date = anchor ?? DateTime.utc(2026, 12, 10, 18);
+  var date = anchor ?? DateTime(2026, 12, 15, 18);
 
   return List.generate(count, (i) {
-    // Step back 30 min to ~10 h per item: 1,000 items covers roughly 7 months.
     date = date.subtract(Duration(minutes: 30 + rng.nextInt(570)));
     final template = _templates[rng.nextInt(_templates.length)];
     final cents =
@@ -24,14 +23,15 @@ List<Activity> generateActivity({
       category: template.category,
       direction: template.direction,
       amount: Money(cents, 'USD'),
-      status: _status(rng),
+      status: _status(rng, i),
       date: date,
     );
-  });
+  }, growable: false);
 }
 
-ActivityStatus _status(Random rng) {
+ActivityStatus _status(Random rng, int index) {
   final roll = rng.nextInt(100);
+  if (index < 3 && roll < 50) return ActivityStatus.pending;
   if (roll < 80) return ActivityStatus.paid;
   if (roll < 90) return ActivityStatus.pending;
   if (roll < 96) return ActivityStatus.failed;
@@ -48,8 +48,9 @@ const _firstNames = [
   'Tinashe',
   'Kuda',
   'Rutendo',
-  'Tafadzwa',
+  'Tariro',
 ];
+
 const _lastNames = [
   'Moyo',
   'Ncube',
@@ -65,7 +66,7 @@ const _lastNames = [
 
 String _person(Random rng) =>
     '${_firstNames[rng.nextInt(_firstNames.length)]} '
-    '${_lastNames[rng.nextInt(_lastNames.length)]}';
+    '${_lastNames[rng.nextInt(_lastNames.length)][0]}.';
 
 class _Template {
   const _Template(
@@ -83,20 +84,29 @@ class _Template {
   final String Function(Random rng) title;
 }
 
+const _shops = ['Groceries', 'Pharmacy', 'Fuel', 'Online store'];
+
 final _templates = <_Template>[
   _Template(
     ActivityCategory.transfer,
     ActivityDirection.outgoing,
     2000,
     50000,
-    (rng) => 'Sent to ${_person(rng)}',
+    _person,
+  ),
+  _Template(
+    ActivityCategory.transfer,
+    ActivityDirection.outgoing,
+    2000,
+    30000,
+    _person,
   ),
   _Template(
     ActivityCategory.airtime,
     ActivityDirection.outgoing,
     100,
     2000,
-    (rng) => 'Airtime for ${_person(rng)}',
+    (rng) => 'Airtime, ${_person(rng)}',
   ),
   _Template(
     ActivityCategory.utilities,
@@ -117,8 +127,7 @@ final _templates = <_Template>[
     ActivityDirection.outgoing,
     300,
     15000,
-    (rng) =>
-        const ['Groceries', 'Pharmacy', 'Fuel', 'Online store'][rng.nextInt(4)],
+    (rng) => _shops[rng.nextInt(_shops.length)],
   ),
   _Template(
     ActivityCategory.topUp,

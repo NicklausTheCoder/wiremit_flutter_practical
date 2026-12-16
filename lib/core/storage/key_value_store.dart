@@ -4,7 +4,6 @@ abstract interface class KeyValueStore {
   Future<void> delete(String key);
 }
 
-/// In-memory version for tests.
 class InMemoryKeyValueStore implements KeyValueStore {
   final _values = <String, String>{};
 

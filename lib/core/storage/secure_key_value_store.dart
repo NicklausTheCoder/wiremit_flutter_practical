@@ -2,10 +2,13 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'key_value_store.dart';
 
-/// Adapter over flutter_secure_storage (Keystore on Android, Keychain on iOS).
 class SecureKeyValueStore implements KeyValueStore {
   SecureKeyValueStore([FlutterSecureStorage? storage])
-    : _storage = storage ?? const FlutterSecureStorage();
+    : _storage =
+          storage ??
+          const FlutterSecureStorage(
+            aOptions: AndroidOptions(encryptedSharedPreferences: true),
+          );
 
   final FlutterSecureStorage _storage;
 

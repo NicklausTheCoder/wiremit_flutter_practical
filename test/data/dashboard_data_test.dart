@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wiremit_app/data/mock/activity_generator.dart';
-import 'package:wiremit_app/data/mock/mock_dashboard_repository.dart';
-import 'package:wiremit_app/domain/dashboard_repository.dart';
+import 'package:wiremit_app/data/mock/mock_backend.dart';
 import 'package:wiremit_app/domain/models.dart';
+import 'package:wiremit_app/domain/repositories.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -29,14 +29,16 @@ void main() {
   });
 
   group('MockDashboardRepository', () {
-    test('maps the bundled JSON to domain models', () async {
-      final repo = MockDashboardRepository(
-        bundle: rootBundle,
-        shouldFail: () => false,
-        delay: Duration.zero,
-      );
+    MockDashboardRepository repo({bool fail = false, MockBackend? backend}) =>
+        MockDashboardRepository(
+          bundle: rootBundle,
+          shouldFail: () => fail,
+          backend: backend,
+          delay: Duration.zero,
+        );
 
-      final data = await repo.load();
+    test('maps the bundled JSON to domain models', () async {
+      final data = await repo().load();
 
       expect(data.customer.fullName, 'Rudo Moyo');
       expect(data.balance, const Money(124050, 'USD'));
@@ -48,14 +50,44 @@ void main() {
       expect(data.activity, hasLength(1000));
     });
 
+    test('reflects changes made by the wallet and identity flows', () async {
+      final backend = MockBackend()
+        ..walletStatus = WalletStatus.inGoogleWallet
+        ..identityStatus = IdentityStatus.inReview;
+
+      final data = await repo(backend: backend).load();
+
+      expect(data.card.walletStatus, WalletStatus.inGoogleWallet);
+      expect(data.identityStatus, IdentityStatus.inReview);
+    });
+
     test('throws when the debug failure switch is on', () {
-      final repo = MockDashboardRepository(
-        bundle: rootBundle,
-        shouldFail: () => true,
+      expect(repo(fail: true).load(), throwsA(isA<DashboardLoadException>()));
+    });
+  });
+
+  group('MockWalletRepository', () {
+    test('rejects 000000 and accepts other codes', () async {
+      final wallet = MockWalletRepository(
+        backend: MockBackend(),
+        notEligible: () => false,
+        delay: Duration.zero,
+        provisionDelay: Duration.zero,
+      );
+      expect(await wallet.verifyCode('card_001', '000000'), isFalse);
+      expect(await wallet.verifyCode('card_001', '123456'), isTrue);
+    });
+
+    test('throws when the card is not eligible', () {
+      final wallet = MockWalletRepository(
+        backend: MockBackend(),
+        notEligible: () => true,
         delay: Duration.zero,
       );
-
-      expect(repo.load(), throwsA(isA<DashboardLoadException>()));
+      expect(
+        wallet.sendCode('card_001'),
+        throwsA(isA<CardNotEligibleException>()),
+      );
     });
   });
 }

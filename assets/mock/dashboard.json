@@ -2,7 +2,8 @@
   "customer": {
     "id": "cus_001",
     "firstName": "Rudo",
-    "lastName": "Moyo"
+    "lastName": "Moyo",
+    "phone": "+263 77 *** 4567"
   },
   "balance": {
     "amountMinor": 124050,
@@ -15,6 +16,7 @@
     "expiryMonth": 8,
     "expiryYear": 2029,
     "holderName": "RUDO MOYO",
+    "status": "active",
     "walletStatus": "not_added",
     "eligibleForWallet": true
   },
