@@ -20,3 +20,21 @@
 - **CI added early:** GitHub Actions runs format check, analyze and tests on every push, so every commit from here on is checked.
 - **First tests cover theme persistence:** default to system, save and reload, and fall back on an unknown saved value, using the in-memory store, so no plugin or device is needed.
 - **Dead end, first CI run:** analyze caught the leftover counter test, unused `dart:ui` imports and an unnecessary library name. Removed them all.
+- **Layered structure: domain → data → features.** Domain holds models and repository interfaces; data holds DTOs and mocks; screens will only see domain types.
+- **Money stored as integer cents,** not doubles, to avoid floating-point rounding on balances.
+- **DTOs hand-written, no codegen:** the JSON is small, and skipping json_serializable/build_runner keeps dependencies down.
+- **Unknown enum values throw `FormatException`** at the DTO boundary so bad data fails early and visibly.
+- **Activity generated in code, not stored in JSON:** seeded `Random(42)` with a fixed anchor date keeps the 1,000 items identical every run.
+- **Activity cached in the repository** so refreshes don't regenerate it.
+- **Debug switches in a Riverpod notifier, not persisted:** each launch starts working; failure is opt-in for demos.
+- **Wallet and identity status start in the JSON** (`not_added`, `not_started`); flows A and B will update them.
+- **Renamed `core/debug` to `core/dev`:** the editor rejected `debug` as a folder name.
+- **Dead end:** first put the test file and the assets folder inside `lib/`. Analyze flagged both; moved them to the project root.
+
+## 2026-12-16
+
+- **Renamed `decisions.md` to `DECISIONS.md`** to match the brief.
+- **Theme built from tokens:** `WmTheme` maps the tokens onto Material's `ColorScheme` and `TextTheme`, and exposes the semantic colours through a `WmColors` theme extension, so built-in widgets pick them up without per-widget styling.
+- **Success green darkened from `#15803D` to `#13773A`:** it measured 4.38:1 on its own tinted status chip, under AA.
+- **Golden tests are local only:** font rendering differs between Windows and Linux, so they're tagged `golden` and skipped in CI.
+

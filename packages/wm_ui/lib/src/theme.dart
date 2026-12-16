@@ -24,9 +24,10 @@ class WmTheme {
       onSurface: c.textPrimary,
       onSurfaceVariant: c.textSecondary,
       outline: c.border,
+      outlineVariant: c.border.withValues(alpha: 0.4),
     );
 
-    final text = const TextTheme(
+    final base = const TextTheme(
       displayMedium: WmType.display,
       titleLarge: WmType.title,
       titleMedium: WmType.heading,
@@ -34,9 +35,10 @@ class WmTheme {
       bodyMedium: WmType.body,
       bodySmall: WmType.caption,
       labelLarge: WmType.button,
+      labelMedium: WmType.caption,
     ).apply(bodyColor: c.textPrimary, displayColor: c.textPrimary);
 
-    OutlineInputBorder inputBorder(Color color, [double width = 1]) =>
+    OutlineInputBorder border(Color color, [double width = 1]) =>
         OutlineInputBorder(
           borderRadius: BorderRadius.circular(WmRadius.input),
           borderSide: BorderSide(color: color, width: width),
@@ -48,12 +50,18 @@ class WmTheme {
       colorScheme: scheme,
       fontFamily: 'packages/wm_ui/Poppins',
       scaffoldBackgroundColor: c.background,
-      textTheme: text.copyWith(
-        bodySmall: text.bodySmall?.copyWith(color: c.textSecondary),
+      canvasColor: c.background,
+      textTheme: base.copyWith(
+        bodySmall: base.bodySmall?.copyWith(color: c.textSecondary),
       ),
       extensions: [c],
       materialTapTargetSize: MaterialTapTargetSize.padded,
       iconTheme: IconThemeData(size: 24, color: c.textPrimary),
+      dividerTheme: DividerThemeData(
+        color: c.border.withValues(alpha: 0.35),
+        thickness: 1,
+        space: 1,
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: c.background,
         foregroundColor: c.textPrimary,
@@ -62,6 +70,58 @@ class WmTheme {
         centerTitle: false,
         titleTextStyle: WmType.heading.copyWith(color: c.textPrimary),
       ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: c.surface,
+        indicatorColor: c.primary.withValues(alpha: 0.14),
+        labelTextStyle: WidgetStatePropertyAll(
+          WmType.caption.copyWith(color: c.textPrimary),
+        ),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            size: 24,
+            color: states.contains(WidgetState.selected)
+                ? c.primary
+                : c.textSecondary,
+          ),
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) =>
+              states.contains(WidgetState.selected) ? c.onPrimary : c.border,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) =>
+              states.contains(WidgetState.selected) ? c.success : c.surface,
+        ),
+        trackOutlineColor: WidgetStatePropertyAll(c.border),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? c.primary : null,
+        ),
+        checkColor: WidgetStatePropertyAll(c.onPrimary),
+        side: BorderSide(color: c.border, width: 1.5),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: c.surface,
+        modalBackgroundColor: c.surface,
+        showDragHandle: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(WmRadius.card),
+          ),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: c.textPrimary,
+        contentTextStyle: WmType.body.copyWith(color: c.background),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(WmRadius.card),
+        ),
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: c.surface,
@@ -69,14 +129,18 @@ class WmTheme {
           horizontal: WmSpacing.lg,
           vertical: WmSpacing.md,
         ),
-        border: inputBorder(c.border),
-        enabledBorder: inputBorder(c.border),
-        focusedBorder: inputBorder(c.primary, 2),
-        errorBorder: inputBorder(c.error),
-        focusedErrorBorder: inputBorder(c.error, 2),
+        border: border(c.border),
+        enabledBorder: border(c.border),
+        focusedBorder: border(c.primary, 2),
+        errorBorder: border(c.error),
+        focusedErrorBorder: border(c.error, 2),
         hintStyle: WmType.body.copyWith(color: c.textSecondary),
         errorStyle: WmType.caption.copyWith(color: c.error),
       ),
     );
   }
+}
+
+extension WmThemeContext on BuildContext {
+  WmColors get wm => Theme.of(this).extension<WmColors>()!;
 }

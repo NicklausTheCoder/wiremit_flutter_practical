@@ -15,6 +15,7 @@ class WmColors extends ThemeExtension<WmColors> {
     required this.warning,
     required this.error,
   });
+
   final Color primary;
   final Color primaryPressed;
   final Color onPrimary;
@@ -36,10 +37,11 @@ class WmColors extends ThemeExtension<WmColors> {
     textPrimary: Color(0xFF0F172A),
     textSecondary: Color(0xFF4B5567),
     border: Color(0xFF7C8799),
-    success: Color(0xFF15803D),
+    success: Color(0xFF13773A),
     warning: Color(0xFFA15C07),
     error: Color(0xFFB42318),
   );
+
   static const dark = WmColors(
     primary: Color(0xFF8AB4FF),
     primaryPressed: Color(0xFF6E9BEE),
@@ -53,6 +55,7 @@ class WmColors extends ThemeExtension<WmColors> {
     warning: Color(0xFFFBBF24),
     error: Color(0xFFF87171),
   );
+
   @override
   WmColors copyWith({
     Color? primary,

@@ -8,4 +8,5 @@ class WmSpacing {
   static const double xl = 24;
   static const double xxl = 32;
   static const double screen = 20;
+  static const double touchTarget = 48;
 }

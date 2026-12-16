@@ -5,6 +5,7 @@ class WmType {
 
   static const String _family = 'Poppins';
   static const String _package = 'wm_ui';
+  static const List<FontFeature> _tabular = [FontFeature.tabularFigures()];
 
   static const TextStyle display = TextStyle(
     fontFamily: _family,
@@ -12,7 +13,7 @@ class WmType {
     fontSize: 32,
     height: 40 / 32,
     fontWeight: FontWeight.w600,
-    fontFeatures: [FontFeature.tabularFigures()],
+    fontFeatures: _tabular,
   );
 
   static const TextStyle title = TextStyle(
@@ -53,5 +54,14 @@ class WmType {
     fontSize: 15,
     height: 20 / 15,
     fontWeight: FontWeight.w600,
+  );
+
+  static const TextStyle amount = TextStyle(
+    fontFamily: _family,
+    package: _package,
+    fontSize: 15,
+    height: 22 / 15,
+    fontWeight: FontWeight.w600,
+    fontFeatures: _tabular,
   );
 }

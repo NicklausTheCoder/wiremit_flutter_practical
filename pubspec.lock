@@ -659,7 +659,7 @@ packages:
       path: "packages/wm_ui"
       relative: true
     source: path
-    version: "0.0.1"
+    version: "0.1.0"
   xdg_directories:
     dependency: transitive
     description:
@@ -678,4 +678,4 @@ packages:
     version: "3.1.4"
 sdks:
   dart: ">=3.8.1 <4.0.0"
-  flutter: ">=3.29.0"
+  flutter: ">=3.32.0"
